@@ -14,18 +14,30 @@ namespace ComicChess.TheQueen;
 
 public abstract class QueenCardModel : ModCardTemplate
 {
-    public override string PortraitPath
+    public override string PortraitPath => ResolvePortraitPath();
+
+    /// <summary>
+    ///     RitsuLib 面向的卡图覆盖。0.113 的查看卡牌大图走 <c>CardModel.BigPortrait</c>，
+    ///     由 RitsuLib 的资源补丁从本属性解析；只覆写 <see cref="PortraitPath" /> 时大图会落到
+    ///     RitsuLib 内置占位图，表现为「点开卡牌后卡面丢失」。
+    /// </summary>
+    public override string? CustomPortraitPath => ResolvePortraitPath();
+
+    /// <summary><c>HasPortrait</c> / <c>BigPortrait</c> 回退链使用的 png 路径。</summary>
+    protected override string PortraitPngPath => ResolvePortraitPath();
+
+    /// <summary>RitsuLib 卡牌资源补丁使用的资源档案（决定查看卡牌大图）。</summary>
+    public override CardAssetProfile AssetProfile => new() { PortraitPath = ResolvePortraitPath() };
+
+    private string ResolvePortraitPath()
     {
-        get
+        string key = ResolvePortraitKey();
+        return Pool switch
         {
-            string key = ResolvePortraitKey();
-            return Pool switch
-            {
-                EnemyCardPool => PortraitPathForMonsters(key),
-                TokenCardPool => ResolveTokenPortraitPath(key),
-                _ => PortraitPathForQueen(key),
-            };
-        }
+            EnemyCardPool => PortraitPathForMonsters(key),
+            TokenCardPool => ResolveTokenPortraitPath(key),
+            _ => PortraitPathForQueen(key),
+        };
     }
 
     private static string PortraitPathForQueen(string key) =>

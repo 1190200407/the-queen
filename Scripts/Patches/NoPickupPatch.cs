@@ -38,7 +38,7 @@ internal sealed class ReleaseMerchantPurchasePatch : IPatchMethod
 
 	public static ModPatchTarget[] GetTargets() =>
 	[
-		new(typeof(MerchantCardEntry), "OnTryPurchase", new[] { typeof(MerchantInventory), typeof(bool) }),
+		new(typeof(MerchantCardEntry), "OnTryPurchaseInternal", new[] { typeof(MerchantInventory), typeof(bool) }),
 	];
 
 	public static void Postfix(ref Task<(bool, int)> __result, MerchantCardEntry __instance, bool ignoreCost)
@@ -96,7 +96,7 @@ internal sealed class WriggleMerchantPurchasePatch : IPatchMethod
 
 	public static ModPatchTarget[] GetTargets() =>
 	[
-		new(typeof(MerchantCardEntry), "OnTryPurchase", new[] { typeof(MerchantInventory), typeof(bool) }),
+		new(typeof(MerchantCardEntry), "OnTryPurchaseInternal", new[] { typeof(MerchantInventory), typeof(bool) }),
 	];
 
 	public static void Postfix(ref Task<(bool, int)> __result, MerchantCardEntry __instance, bool ignoreCost)
@@ -154,7 +154,7 @@ internal sealed class PaperCutsMerchantPurchasePatch : IPatchMethod
 
 	public static ModPatchTarget[] GetTargets() =>
 	[
-		new(typeof(MerchantCardEntry), "OnTryPurchase", new[] { typeof(MerchantInventory), typeof(bool) }),
+		new(typeof(MerchantCardEntry), "OnTryPurchaseInternal", new[] { typeof(MerchantInventory), typeof(bool) }),
 	];
 
 	public static void Postfix(ref Task<(bool, int)> __result, MerchantCardEntry __instance, bool ignoreCost)
@@ -212,7 +212,7 @@ internal sealed class UnknownSoulMerchantPurchasePatch : IPatchMethod
 
 	public static ModPatchTarget[] GetTargets() =>
 	[
-		new(typeof(MerchantCardEntry), "OnTryPurchase", new[] { typeof(MerchantInventory), typeof(bool) }),
+		new(typeof(MerchantCardEntry), "OnTryPurchaseInternal", new[] { typeof(MerchantInventory), typeof(bool) }),
 	];
 
 	public static void Postfix(ref Task<(bool, int)> __result, MerchantCardEntry __instance, bool ignoreCost)

@@ -64,7 +64,6 @@ internal sealed class QueenModPatches : IModPatches
 		patcher.RegisterPatch<NCardInfectionCurseOverlayPatch>();
 		patcher.RegisterPatch<NEnchantPreviewStackableEnchantPatch>();
 		patcher.RegisterPatch<NCardRewardSelectionScreenSelectCardGuardPatch>();
-		patcher.RegisterPatch<NCreatureAnimDisableUiFriendlyAmalgamPatch>();
 		patcher.RegisterPatch<NCreatureOnPowerIncreasedShouldPlayVfxPatch>();
 		patcher.RegisterPatch<NCreatureStateDisplayTrackBlockStatusPatch>();
 		patcher.RegisterPatch<NIntentAmalgamBlockValueLabelPatch>();

@@ -31,9 +31,10 @@ public sealed class DeclarationCaptureMarkPower : QueenPowerModel
 		await PowerCmd.Decrement(this);
 	}
 
-	public override async Task AfterDeath(PlayerChoiceContext choiceContext, Creature creature, bool wasRemovalPrevented, float deathAnimLength)
+	public override async Task AfterDeath(PlayerChoiceContext choiceContext, Creature creature, CardModel? card, bool wasRemovalPrevented, float deathAnimLength)
 	{
 		_ = choiceContext;
+		_ = card;
 		_ = deathAnimLength;
 		if (creature != base.Owner || wasRemovalPrevented || Amount <= 0m)
 		{

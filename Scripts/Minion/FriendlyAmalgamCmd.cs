@@ -104,7 +104,7 @@ public static class FriendlyAmalgamCmd
 
         p.Position = o.Position + NCreature.GetOstyOffsetFromPlayer(pet);
         p.GetParent().MoveChild(p, o.GetIndex());
-        p.ToggleIsInteractable(true);
+        p.SetIsInteractable(true, true);
     }
 
     private static void PlaceAmalgamByQueen(Player owner, Creature pet, ICombatState? combatState) =>
@@ -275,8 +275,8 @@ public static class FriendlyAmalgamCmd
     }
 
     /// <summary>
-    /// <see cref="FriendlyAmalgam.IsHealthBarVisible"/> 为真时仍可能被 <see cref="NCombatRoom.AddCreature"/> 里对随从统一 <c>ToggleIsInteractable(false)</c>、
-    /// 或 <see cref="NCreature.AnimDie"/> 淡出血条影响；在聚合体复活/入场等时机调用以同步交互与血条 UI。
+    /// 0.113 起血条可见性由可交互状态驱动（<c>MonsterModel.IsHealthBarVisible</c> 已被移除），
+    /// 聚合体复活/入场时把节点重新置为可交互并播放一次复活动画，避免血条被淡出后不再出现。
     /// </summary>
     public static void SyncHealthBarVisibility(Creature amalgamCreature)
     {
@@ -291,12 +291,8 @@ public static class FriendlyAmalgamCmd
             return;
         }
 
-        bool on = amalgamCreature.Monster.IsHealthBarVisible;
-        node.ToggleIsInteractable(on);
-        if (on)
-        {
-            _ = node.AnimEnableUi();
-        }
+        node.SetIsInteractable(true, true);
+        node.StartReviveAnim();
     }
 
     /// <summary>战斗开场：仅生成 0 血的聚合体壳并写入固定最大生命，不治疗、不占召唤历史。</summary>

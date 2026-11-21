@@ -24,9 +24,10 @@ public sealed class EcosphereCaptureMarkPower : QueenPowerModel
 
 	protected override IEnumerable<IHoverTip> AdditionalHoverTips => [QueenHoverTips.Capture];
 
-	public override async Task AfterDeath(PlayerChoiceContext choiceContext, Creature creature, bool wasRemovalPrevented, float deathAnimLength)
+	public override async Task AfterDeath(PlayerChoiceContext choiceContext, Creature creature, CardModel? card, bool wasRemovalPrevented, float deathAnimLength)
 	{
 		_ = choiceContext;
+		_ = card;
 		_ = deathAnimLength;
 		if (creature != base.Owner || wasRemovalPrevented)
 		{

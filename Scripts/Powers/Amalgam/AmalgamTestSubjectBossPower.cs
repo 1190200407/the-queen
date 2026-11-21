@@ -100,9 +100,10 @@ public sealed class AmalgamTestSubjectBossPower : QueenPowerModel
         (NCombatRoom.Instance?.GetCreatureNode(base.Owner))?.GetSpecialNode<CanvasGroup>("%CanvasGroup")?.SetSelfModulate(color);
     }
 
-    public override Task AfterDeath(PlayerChoiceContext choiceContext, Creature creature, bool wasRemovalPrevented, float deathAnimLength)
+    public override Task AfterDeath(PlayerChoiceContext choiceContext, Creature creature, CardModel? card, bool wasRemovalPrevented, float deathAnimLength)
     {
         _ = choiceContext;
+        _ = card;
         _ = deathAnimLength;
         if (wasRemovalPrevented || creature != base.Owner)
         {

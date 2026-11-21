@@ -25,11 +25,11 @@
       <Private>false</Private>
     </Reference>
 
-    <PackageReference Include="STS2.RitsuLib" Version="0.5.18" />
+    <PackageReference Include="STS2.RitsuLib" Version="0.6.11" />
   </ItemGroup>
 
   <PropertyGroup>
-    <_Sts2GameVersion>0.111.0</_Sts2GameVersion>
+    <_Sts2GameVersion>0.113.0</_Sts2GameVersion>
   </PropertyGroup>
 
   <Target Name="ValidateSts2References" BeforeTargets="CoreCompile">

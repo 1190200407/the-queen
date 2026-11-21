@@ -121,8 +121,9 @@ public sealed class AmalgamDieForYouPower : QueenPowerModel
 		await FriendlyAmalgamHook.AfterHit(combatState, base.Owner, result.UnblockedDamage, props, dealer, cardSource);
 	}
 
-	public override async Task AfterDeath(PlayerChoiceContext choiceContext, Creature creature, bool wasRemovalPrevented, float deathAnimLength)
+	public override async Task AfterDeath(PlayerChoiceContext choiceContext, Creature creature, CardModel? card, bool wasRemovalPrevented, float deathAnimLength)
 	{
+		_ = card;
 		_ = deathAnimLength;
 		if (creature != base.Owner || wasRemovalPrevented || base.Owner.Monster is not FriendlyAmalgam amalgam)
 		{

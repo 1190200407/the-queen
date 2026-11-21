@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Models;
@@ -7,7 +8,38 @@ namespace ComicChess.TheQueen;
 
 public static class AmalgamActionRegistry
 {
-    private static AmalgamActionPoolModel Pool => ModelDb.Singleton<AmalgamActionPoolModel>();
+    // 0.113 移除了 ModelDb.Singleton<T>()，动作池本身只是对象复用缓存，改为进程内静态池即可。
+    private static readonly Dictionary<string, Stack<AmalgamActionModel>> Pools = new();
+
+    private static T RentFromPool<T>()
+        where T : AmalgamActionModel, new()
+    {
+        string key = new T().Key;
+        if (Pools.TryGetValue(key, out Stack<AmalgamActionModel>? stack) && stack.Count > 0)
+        {
+            return (T)stack.Pop();
+        }
+
+        return new T();
+    }
+
+    private static void ReturnToPool(AmalgamActionModel instance)
+    {
+        instance.PrepareForPoolReturn();
+        if (!instance.PoolWhenReturned)
+        {
+            return;
+        }
+
+        string key = instance.Key;
+        if (!Pools.TryGetValue(key, out Stack<AmalgamActionModel>? stack))
+        {
+            stack = new Stack<AmalgamActionModel>();
+            Pools[key] = stack;
+        }
+
+        stack.Push(instance);
+    }
 
     public static async Task ExecuteTemporaryAsync(
         PlayerChoiceContext choiceContext,
@@ -32,7 +64,7 @@ public static class AmalgamActionRegistry
     public static T? Rent<T>(decimal amount)
         where T : AmalgamActionModel, new()
     {
-        T instance = Pool.Rent<T>();
+        T instance = RentFromPool<T>();
         if (instance.Init(amount))
         {
             return instance;
@@ -45,7 +77,7 @@ public static class AmalgamActionRegistry
     public static T? Rent<T>(params object[] args)
         where T : AmalgamActionModel, new()
     {
-        T instance = Pool.Rent<T>();
+        T instance = RentFromPool<T>();
         if (instance.Init(args))
         {
             return instance;
@@ -62,10 +94,10 @@ public static class AmalgamActionRegistry
             return;
         }
 
-        Pool.Return(instance);
+        ReturnToPool(instance);
     }
 
-    public static void ClearPools() => Pool.Clear();
+    public static void ClearPools() => Pools.Clear();
 
     public static AmalgamActionModel? Create(string actionId, decimal amount)
     {

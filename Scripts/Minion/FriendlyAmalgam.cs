@@ -318,7 +318,7 @@ public class FriendlyAmalgam : QueenMinionModel
 
         IEnumerable<Creature> targets = combatState.Players.Select(static p => p.Creature);
         _hoverTips.Clear();
-        int intetIndex = 0;
+        int tipIndex = 0;
         foreach (AbstractIntent intent in moveState.Intents)
         {
             HoverTip hoverTip = intent.GetHoverTip(targets, amalgamCreature);
@@ -327,8 +327,13 @@ public class FriendlyAmalgam : QueenMinionModel
                 LocString titleLoc = new("intents", QueenKeyword.GetCompositeIntentTitleLocKey(compositeAction.CompositeKey));
                 titleLoc.Add("Title", hoverTip.Title ?? string.Empty);
                 hoverTip = new HoverTip(titleLoc, hoverTip.Description, hoverTip.Icon);
+
+                // 同一个聚合体内所有意图共用同一个标题键，Id 因此相同，会被 IHoverTip.RemoveDupes 折叠成一条。
+                // 0.113 起 HoverTip.Id 只读，改造 backing field 来保证每条 tip 的 Id 唯一。
+                hoverTip = WithHoverTipId(hoverTip, $"{hoverTip.Id}#{tipIndex}");
             }
-            hoverTip.Id += $"_{intetIndex++}";
+
+            tipIndex++;
             _hoverTips.Add(hoverTip);
         }
 
@@ -336,11 +341,24 @@ public class FriendlyAmalgam : QueenMinionModel
         return true;
     }
 
+    private static readonly FieldInfo? HoverTipIdField =
+        typeof(HoverTip).GetField("<Id>k__BackingField", BindingFlags.Instance | BindingFlags.NonPublic);
+
+    /// <summary>给 <see cref="HoverTip"/> 换一个唯一 Id（0.113 的 Id 只读，只能写自动属性的 backing field）。</summary>
+    private static HoverTip WithHoverTipId(HoverTip tip, string id)
+    {
+        if (HoverTipIdField is null)
+        {
+            return tip;
+        }
+
+        object boxed = tip;
+        HoverTipIdField.SetValue(boxed, id);
+        return (HoverTip)boxed;
+    }
+
     public override int MaxInitialHp => 0;
     public override int MinInitialHp => 0;
-
-    /// <summary>友方聚合体始终显示血条（含 0 血、击倒沉睡待复活），便于读血与复苏；与奥斯提「尸体隐藏血条」刻意不同。</summary>
-    public override bool IsHealthBarVisible => true;
 
     protected override string VisualsPath => "res://TheQueen/scenes/creature_visuals/torch_head_amalgam_minion.tscn";
 

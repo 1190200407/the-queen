@@ -115,19 +115,20 @@ internal sealed class MindControlCreatureCmdDamagePatch : IPatchMethod
 		new(typeof(CreatureCmd), nameof(CreatureCmd.Damage), new[]
 		{
 			typeof(PlayerChoiceContext),
-			typeof(IEnumerable<Creature>),
+			typeof(IEnumerable<DamageTargetData>),
 			typeof(decimal),
 			typeof(ValueProp),
 			typeof(Creature),
 			typeof(CardModel),
 			typeof(CardPlay),
+			typeof(ModifyDamageHookType),
 		}),
 	];
 
 	[HarmonyPriority(Priority.First)]
 	public static void Prefix(
 		PlayerChoiceContext choiceContext,
-		ref IEnumerable<Creature> targets,
+		ref IEnumerable<DamageTargetData> targetData,
 		decimal amount,
 		ValueProp props,
 		Creature? dealer,
@@ -135,25 +136,32 @@ internal sealed class MindControlCreatureCmdDamagePatch : IPatchMethod
 	{
 		_ = choiceContext;
 		_ = amount;
-		if (targets is null || dealer is null)
+		if (targetData is null || dealer is null)
 		{
 			return;
 		}
 
-		List<Creature> list = targets.ToList();
-		if (list.Count == 0)
+		List<DamageTargetData> data = targetData.ToList();
+		if (data.Count == 0)
 		{
 			return;
 		}
 
-		ICombatState? combatState = dealer.CombatState ?? list[0].CombatState;
+		List<Creature> targets = data.Select(static d => d.target).ToList();
+		if (targets.Any(static t => t is null))
+		{
+			return;
+		}
+
+		ICombatState? combatState = dealer.CombatState ?? targets[0].CombatState;
 		if (combatState is null)
 		{
 			return;
 		}
 
+		List<Creature> before = targets.ToList();
 		if (!MindControlPower.TryApplyRedirectToTargets(
-			    list,
+			    targets,
 			    combatState,
 			    dealer,
 			    props,
@@ -163,6 +171,21 @@ internal sealed class MindControlCreatureCmdDamagePatch : IPatchMethod
 			return;
 		}
 
-		targets = list;
+		// 重定向是按索引原地替换的，这里把新的目标写回 DamageTargetData，保留每段的 vfx 设置。
+		for (int i = 0; i < data.Count; i++)
+		{
+			if (ReferenceEquals(before[i], targets[i]))
+			{
+				continue;
+			}
+
+			data[i] = new DamageTargetData(targets[i])
+			{
+				hitVfx = data[i].hitVfx,
+				playVfxOnCreatureCenter = data[i].playVfxOnCreatureCenter,
+			};
+		}
+
+		targetData = data;
 	}
 }

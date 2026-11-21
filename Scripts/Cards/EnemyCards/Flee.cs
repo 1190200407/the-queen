@@ -68,7 +68,7 @@ public sealed class Flee : QueenCardModel
         if (nCreature != null)
         {
             NCombatRoom.Instance?.RemoveCreatureNode(nCreature);
-            nCreature.ToggleIsInteractable(on: false);
+            nCreature.SetIsInteractable(false, true);
             nCreature.Visible = false;
         }
 

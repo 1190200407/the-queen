@@ -6,6 +6,7 @@ using MegaCrit.Sts2.Core.Entities.Powers;
 using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.HoverTips;
+using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Models.Powers;
 using MegaCrit.Sts2.Core.Combat;
 
@@ -39,8 +40,9 @@ public sealed class AmalgamRavenousPower : QueenPowerModel
         HoverTipFactory.FromPower<StrengthPower>()
     ];
 
-    public override Task AfterDeath(PlayerChoiceContext choiceContext, Creature target, bool wasRemovalPrevented, float deathAnimLength)
+    public override Task AfterDeath(PlayerChoiceContext choiceContext, Creature target, CardModel? card, bool wasRemovalPrevented, float deathAnimLength)
     {
+        _ = card;
         _ = deathAnimLength;
         if (base.Owner == null)
         {
