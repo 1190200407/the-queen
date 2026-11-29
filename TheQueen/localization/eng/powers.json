@@ -1,4 +1,4 @@
-﻿{
+{
     "SOUL_LAMP_POWER.title":"Soul Lamp",
     "SOUL_LAMP_POWER.description":"While you have Soul Lamp, [purple]Bound[/purple] cards can be played for free and [red]ignore restrictions[/red]. Playing a [purple]Bound[/purple] card consumes [blue]1[/blue].",
     "CHAINS_PRISON_POWER.title":"Chains Prison",
@@ -188,8 +188,8 @@
     "AMALGAM_PERSONAL_HIVE_POWER.description":"When damaged, draw [blue]1[/blue] card and enchant: [purple]Dazed[/purple].",
     "AMALGAM_PERSONAL_HIVE_POWER.smartDescription":"When damaged, draw [blue]{Amount}[/blue] card(s) and enchant: [purple]Dazed[/purple].",
     "QUEEN_CONTAGION_POWER.title":"Contagion",
-    "QUEEN_CONTAGION_POWER.description":"Whenever you gain [gold]Contamination[/gold], ALL enemies gain triple [gold]Contamination[/gold].",
-    "QUEEN_CONTAGION_POWER.smartDescription":"Whenever you gain [gold]Contamination[/gold], ALL enemies gain {Amount}x [gold]Contamination[/gold].",
+    "QUEEN_CONTAGION_POWER.description":"Whenever you gain [gold]Tainted[/gold], ALL enemies gain triple [gold]Tainted[/gold].",
+    "QUEEN_CONTAGION_POWER.smartDescription":"Whenever you gain [gold]Tainted[/gold], ALL enemies gain {Amount}x [gold]Tainted[/gold].",
     "AMALGAM_CURL_UP_POWER.title":"Curl Up",
     "AMALGAM_CURL_UP_POWER.description":"The first time this creature is hit each combat, gain [blue]1[/blue] [gold]Block[/gold] at the start of your next turn.",
     "AMALGAM_CURL_UP_POWER.smartDescription":"The first time your [gold]Amalgam[/gold] is hit each combat, gain [blue]{Amount}[/blue] [gold]Block[/gold] at the start of your next turn.",

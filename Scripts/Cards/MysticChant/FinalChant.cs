@@ -33,7 +33,7 @@ public sealed class FinalChant : QueenCardModel
 
 	protected override IEnumerable<DynamicVar> CanonicalVars => [
 		new DamageVar(13m, ValueProp.Move),
-		new IntVar("Repeat", 1m)
+		new HitCountVar("Repeat", 1)
 	];
 
 	protected override IEnumerable<IHoverTip> AdditionalHoverTips => [.. HoverTipFactory.FromAffliction<Bound>()];

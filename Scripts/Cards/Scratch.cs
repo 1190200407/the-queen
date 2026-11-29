@@ -46,7 +46,7 @@ public sealed class Scratch : QueenCardModel
 	protected override IEnumerable<DynamicVar> CanonicalVars =>
 	[
 		new DamageVar(5m, ValueProp.Move),
-		new RepeatVar(1),
+		new HitCountVar("Repeat", 1),
 	];
 
 	protected override IEnumerable<IHoverTip> AdditionalHoverTips =>
@@ -77,7 +77,7 @@ public sealed class Scratch : QueenCardModel
 		ArgumentNullException.ThrowIfNull(cardPlay.Target, nameof(cardPlay.Target));
 
 		await DamageCmd.Attack(base.DynamicVars.Damage.BaseValue)
-			.WithHitCount(base.DynamicVars.Repeat.IntValue)
+			.WithHitCount(base.DynamicVars["Repeat"].IntValue)
 			.FromCard(this, cardPlay)
 			.Targeting(cardPlay.Target)
 			.WithHitFx("vfx/vfx_attack_blunt")
@@ -116,7 +116,7 @@ public sealed class Scratch : QueenCardModel
 
 	private void SyncRepeatVarToCombatHits()
 	{
-		base.DynamicVars.Repeat.BaseValue = ScratchBaseHitCount + ExtraHitCountFromScratchPlays;
+		base.DynamicVars["Repeat"].BaseValue = ScratchBaseHitCount + ExtraHitCountFromScratchPlays;
 	}
 
 	private int CountScratchPlaysThisCombat(Player? owner)

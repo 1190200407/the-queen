@@ -32,7 +32,7 @@ public sealed class SubmitToMe : QueenCardModel
         new DamageVar(5m, ValueProp.Move),
         new CalculationBaseVar(1m),
         new CalculationExtraVar(1m),
-        new CalculatedVar(calculatedHitsKey).WithMultiplier(static (CardModel card, Creature? target) =>
+        new CalculatedHitCountVar(calculatedHitsKey).WithMultiplier(static (CardModel card, Creature? target) =>
         {
             if (card.Owner?.Creature is not { } owner || target == null)
             {

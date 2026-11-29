@@ -25,6 +25,7 @@ public class Entry
 	{
 		var assembly = Assembly.GetExecutingAssembly();
 		RitsuLibFramework.EnsureGodotScriptsRegistered(assembly, Logger);
+		QueenFontCompat.Apply();
 
 		// ContentPack：卡牌关键词、手牌描边等运行时内容注册。
 		// 关键词 id 由 localKeywordStem 派生（见 QueenKeyword）；文案在 localization/*/card_keywords.json。
