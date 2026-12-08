@@ -16,6 +16,7 @@ using STS2RitsuLib.Interop.AutoRegistration;
 namespace ComicChess.TheQueen;
 
 [RegisterCard(typeof(EnemyCardPool))]
+[CaptureRewardFor(MonsterCaptureRewardCatalog.BowlbugRock)]
 public sealed class Headbutt : LearnIntentCardModel
 {
     private const decimal summon = 3m;

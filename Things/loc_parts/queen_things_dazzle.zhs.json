@@ -1,0 +1,4 @@
+{
+  "THE_QUEEN_CARD_QUEEN_THINGS_DAZZLE.title": "耀闪",
+  "THE_QUEEN_CARD_QUEEN_THINGS_DAZZLE.description": "[gold]召唤[/gold]{Summon:diff()}。\n抽{Cards:diff()}张牌并将其[purple]致盲[/purple]。\n[gold]学习意图[/gold]：造成{LearnIntentDamage:diff()}点伤害2次。"
+}

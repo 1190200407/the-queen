@@ -17,6 +17,7 @@ namespace ComicChess.TheQueen;
 
 /// <summary>吸取生命：召唤并学习「攻击 + 易伤 + 虚弱」意图；魂缚。</summary>
 [RegisterCard(typeof(EnemyCardPool))]
+[CaptureRewardFor(MonsterCaptureRewardCatalog.SoulNexus)]
 public sealed class DrainLife : LearnIntentCardModel
 {
     private const int energyCost = 2;

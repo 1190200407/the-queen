@@ -19,6 +19,7 @@ namespace ComicChess.TheQueen;
 
 /// <summary>蟹之怒：召唤并获得蟹之怒之力（聚合体沉睡时获得力量与格挡）。</summary>
 [RegisterCard(typeof(EnemyCardPool))]
+[CaptureRewardFor(MonsterCaptureRewardCatalog.Crusher)]
 public sealed class CrabRage : QueenCardModel
 {
     private const int energyCost = 3;

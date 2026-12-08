@@ -17,6 +17,7 @@ using STS2RitsuLib.Interop.AutoRegistration;
 namespace ComicChess.TheQueen;
 
 [RegisterCard(typeof(EnemyCardPool))]
+[CaptureRewardFor(MonsterCaptureRewardCatalog.SlumberingBeetle)]
 public sealed class RollOut : LearnIntentCardModel
 {
     private const decimal summon = 7m;

@@ -1,0 +1,4 @@
+{
+  "THE_QUEEN_CARD_QUEEN_THINGS_BLOOD_SIP.title": "Blood Sip",
+  "THE_QUEEN_CARD_QUEEN_THINGS_BLOOD_SIP.description": "[gold]Innate[/gold].\n[gold]Fade[/gold].\nDraw {Cards:diff()} cards and enchant: [purple]Parasitic[/purple] {EnchantAmount:diff()}."
+}

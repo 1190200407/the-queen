@@ -16,6 +16,7 @@ namespace ComicChess.TheQueen;
 
 /// <summary>填装射击：召唤并学习“格挡 + 下回合伤害”意图；自带魂缚。</summary>
 [RegisterCard(typeof(EnemyCardPool))]
+[CaptureRewardFor(MonsterCaptureRewardCatalog.CrossbowRubyRaider)]
 public sealed class ReloadFire : LearnIntentCardModel
 {
     // 怪物牌不可升级：召唤8；格挡3(4) 落地为 4；下回合伤害14(16) 落地为 16。

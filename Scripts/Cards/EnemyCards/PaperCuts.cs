@@ -12,6 +12,7 @@ namespace ComicChess.TheQueen;
 
 /// <summary>纸伤难愈：拾起时，使之后战斗的所有敌人最大生命值 -2。本卡不加入牌组。</summary>
 [RegisterCard(typeof(EnemyCardPool))]
+[CaptureRewardFor(MonsterCaptureRewardCatalog.ScrollOfBiting)]
 public sealed class PaperCuts : QueenCardModel
 {
     private const int energyCost = -1;
@@ -40,4 +41,3 @@ public sealed class PaperCuts : QueenCardModel
     protected override Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay) =>
         Task.CompletedTask;
 }
-

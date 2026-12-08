@@ -14,6 +14,7 @@ namespace ComicChess.TheQueen;
 
 /// <summary>致命射击：召唤并学习高伤害进攻意图。</summary>
 [RegisterCard(typeof(EnemyCardPool))]
+[CaptureRewardFor(MonsterCaptureRewardCatalog.AssassinRubyRaider)]
 public sealed class Killshot : LearnIntentCardModel
 {
     private const decimal learnIntentDamage = 12m;

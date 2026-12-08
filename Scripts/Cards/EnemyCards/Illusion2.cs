@@ -14,6 +14,7 @@ namespace ComicChess.TheQueen;
 
 /// <summary>幻象Ⅱ：召唤并在手牌中生成猛击。</summary>
 [RegisterCard(typeof(EnemyCardPool))]
+[CaptureRewardFor(MonsterCaptureRewardCatalog.TheObscura)]
 public sealed class Illusion2 : LearnIntentCardModel
 {
     private const int energyCost = 1;

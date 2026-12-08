@@ -23,6 +23,7 @@ namespace ComicChess.TheQueen;
 
 /// <summary>寄生：拾起时为一张学习意图（意图伤害）牌添加附魔：感染。本卡不加入牌组。</summary>
 [RegisterCard(typeof(EnemyCardPool))]
+[CaptureRewardFor(MonsterCaptureRewardCatalog.Wriggler)]
 public sealed class Wriggle : QueenCardModel
 {
     private const int infestedStacks = 3;
@@ -67,4 +68,3 @@ public sealed class Wriggle : QueenCardModel
     protected override Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay) =>
         Task.CompletedTask;
 }
-

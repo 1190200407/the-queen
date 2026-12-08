@@ -14,6 +14,7 @@ namespace ComicChess.TheQueen;
 
 /// <summary>翱翔：学习意图为获得翱翔；消耗。</summary>
 [RegisterCard(typeof(EnemyCardPool))]
+[CaptureRewardFor(MonsterCaptureRewardCatalog.OwlMagistrate)]
 public sealed class Soar : LearnIntentCardModel
 {
     private const int energyCost = 2;

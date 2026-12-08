@@ -16,6 +16,7 @@ namespace ComicChess.TheQueen;
 
 /// <summary>吮吸：召唤并使聚合体获得 1 层吮吸；消耗。</summary>
 [RegisterCard(typeof(EnemyCardPool))]
+[CaptureRewardFor(MonsterCaptureRewardCatalog.FossilStalker)]
 public sealed class Suck : QueenCardModel
 {
     private const int energyCost = 2;

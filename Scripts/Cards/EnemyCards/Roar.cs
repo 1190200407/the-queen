@@ -15,6 +15,7 @@ namespace ComicChess.TheQueen;
 
 /// <summary>咆哮：召唤并学习「力量」意图。</summary>
 [RegisterCard(typeof(EnemyCardPool))]
+[CaptureRewardFor(MonsterCaptureRewardCatalog.BruteRubyRaider)]
 public sealed class Roar : LearnIntentCardModel
 {
     private const decimal learnIntentStrength = 2m;

@@ -15,6 +15,7 @@ namespace ComicChess.TheQueen;
 
 /// <summary>产卵：召唤10。学习意图：生成4张结实的卵。魂缚</summary>
 [RegisterCard(typeof(EnemyCardPool))]
+[CaptureRewardFor(MonsterCaptureRewardCatalog.Ovicopter)]
 public sealed class LayEggs : LearnIntentCardModel
 {
     private const int energyCost = 2;

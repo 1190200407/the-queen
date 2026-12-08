@@ -1,0 +1,4 @@
+{
+  "THE_QUEEN_CARD_QUEEN_THINGS_HUNGER.title": "饥饿",
+  "THE_QUEEN_CARD_QUEEN_THINGS_HUNGER.description": "[gold]召唤[/gold]{Summon:diff()}。[gold]聚合体[/gold]获得{RavenousStacks:diff()}层[gold]饥饿[/gold]。\n[gold]学习意图[/gold]：造成{LearnIntentDamage:diff()}点伤害。"
+}

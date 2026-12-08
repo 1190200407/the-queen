@@ -1,0 +1,4 @@
+{
+  "THE_QUEEN_CARD_QUEEN_THINGS_BLOOD_SIP.title": "啜血",
+  "THE_QUEEN_CARD_QUEEN_THINGS_BLOOD_SIP.description": "[gold]固有[/gold]。\n[gold]消逝[/gold]。\n抽{Cards:diff()}张牌并附魔：[purple]寄生[/purple]{EnchantAmount:diff()}。"
+}

@@ -1,0 +1,4 @@
+{
+  "THE_QUEEN_CARD_QUEEN_THINGS_THREADBIND.title": "牵丝",
+  "THE_QUEEN_CARD_QUEEN_THINGS_THREADBIND.description": "获得{SilkThread:diff()}层[purple]牵丝[/purple]。\n接下来{Turns:diff()}回合，你打出附着[purple]牵丝1[/purple]的牌时，附着[purple]牵丝2[/purple]的牌耗能-1。"
+}

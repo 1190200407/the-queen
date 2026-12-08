@@ -15,6 +15,7 @@ namespace ComicChess.TheQueen;
 
 /// <summary>呕吐黏液：抽牌并为抽到的牌附魔（黏液）；消耗。</summary>
 [RegisterCard(typeof(EnemyCardPool))]
+[CaptureRewardFor(MonsterCaptureRewardCatalog.SlimedBerserker)]
 public sealed class VomitIcho : QueenCardModel
 {
     private const decimal drawCount = 10m;

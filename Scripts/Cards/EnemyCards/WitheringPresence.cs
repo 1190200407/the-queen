@@ -13,6 +13,7 @@ namespace ComicChess.TheQueen;
 
 /// <summary>凋萎存在（永世沙漏）：召唤；获得「每 4 张牌抽 1 并为抽到的牌附魔凋萎」的能力。</summary>
 [RegisterCard(typeof(EnemyCardPool))]
+[CaptureRewardFor(MonsterCaptureRewardCatalog.Aeonglass)]
 public sealed class WitheringPresence : QueenCardModel
 {
 	private const int energyCost = 3;

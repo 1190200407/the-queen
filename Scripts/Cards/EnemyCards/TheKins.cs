@@ -17,6 +17,7 @@ namespace ComicChess.TheQueen;
 
 /// <summary>同族小队！集结！（亲族祭司）：召唤并生成 token，然后学习两个意图。</summary>
 [RegisterCard(typeof(EnemyCardPool))]
+[CaptureRewardFor(MonsterCaptureRewardCatalog.KinPriest)]
 public sealed class TheKins : LearnIntentCardModel
 {
     private const int energyCost = 3;

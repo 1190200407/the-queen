@@ -14,6 +14,7 @@ namespace ComicChess.TheQueen;
 
 /// <summary>猎犬：召唤并学习 1x8 的多段进攻意图�?/summary>
 [RegisterCard(typeof(EnemyCardPool))]
+[CaptureRewardFor(MonsterCaptureRewardCatalog.TrackerRubyRaider)]
 public sealed class Hounds : LearnIntentCardModel
 {
     private const decimal learnIntentDamagePerHit = 1m;

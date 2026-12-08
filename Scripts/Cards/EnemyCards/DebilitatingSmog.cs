@@ -18,6 +18,7 @@ namespace ComicChess.TheQueen;
 
 /// <summary>衰弱烟雾：降低目标本回合力量，你获得力量；魂缚、消耗。</summary>
 [RegisterCard(typeof(EnemyCardPool))]
+[CaptureRewardFor(MonsterCaptureRewardCatalog.TheLost)]
 public sealed class DebilitatingSmog : QueenCardModel
 {
     private const int energyCost = 1;

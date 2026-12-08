@@ -14,6 +14,7 @@ namespace ComicChess.TheQueen;
 
 /// <summary>顶撞：召唤并学习进攻意图。</summary>
 [RegisterCard(typeof(EnemyCardPool))]
+[CaptureRewardFor(MonsterCaptureRewardCatalog.Nibbit)]
 public sealed class Butt : LearnIntentCardModel
 {
     private const int energyCost = 2;

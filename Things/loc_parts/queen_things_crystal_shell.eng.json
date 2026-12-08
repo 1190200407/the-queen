@@ -1,0 +1,4 @@
+{
+  "THE_QUEEN_CARD_QUEEN_THINGS_CRYSTAL_SHELL.title": "Crystal Shell",
+  "THE_QUEEN_CARD_QUEEN_THINGS_CRYSTAL_SHELL.description": "An enemy gains {Shell:diff()} [purple]Shell[/purple].\nWhen the target's [gold]Shell[/gold] breaks, add {Shard:diff()} [purple]Shard[/purple] to your hand.\n[gold]Exhaust[/gold]."
+}

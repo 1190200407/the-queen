@@ -17,6 +17,7 @@ namespace ComicChess.TheQueen;
 
 /// <summary>缠绕藤蔓：召唤并学习特殊意图；下回合获得缠结，技能耗能 -1。</summary>
 [RegisterCard(typeof(EnemyCardPool))]
+[CaptureRewardFor(MonsterCaptureRewardCatalog.VineShambler)]
 public sealed class GraspingVines : LearnIntentCardModel
 {
     private const int energyCost = 1;

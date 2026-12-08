@@ -64,6 +64,9 @@ public class Entry
 		// [Register*] attribute 扫描：角色、卡牌、遗物等。
 		ModTypeDiscoveryHub.RegisterModAssembly(ModId, assembly);
 
+		// 琐事联动子程序集（实现见 ThingsCompanionLoader）。
+		ThingsCompanionLoader.TryRegister();
+
 		QueenModSettingsBootstrap.Register();
 		SoulLampResources.Register();
 

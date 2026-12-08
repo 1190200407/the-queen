@@ -17,6 +17,7 @@ namespace ComicChess.TheQueen;
 
 /// <summary>尖叫：使聚合体获得“尖叫”层数（=当前生命值一半）。</summary>
 [RegisterCard(typeof(EnemyCardPool))]
+[CaptureRewardFor(MonsterCaptureRewardCatalog.TerrorEel)]
 public sealed class Shriek : QueenCardModel
 {
     private const int energyCost = 1;

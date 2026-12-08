@@ -15,6 +15,7 @@ namespace ComicChess.TheQueen;
 
 /// <summary>能量球：召唤并学习「进攻 + 力量」双意图，并带魂缚。</summary>
 [RegisterCard(typeof(EnemyCardPool))]
+[CaptureRewardFor(MonsterCaptureRewardCatalog.SnappingJaxfruit)]
 public sealed class EnergyOrb : LearnIntentCardModel
 {
     private const decimal learnIntentDamage = 4m;

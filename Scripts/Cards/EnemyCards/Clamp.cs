@@ -15,6 +15,7 @@ namespace ComicChess.TheQueen;
 
 /// <summary>钳击：召唤；学习 8×2 伤害；学习抽牌并附魔（晕眩/虚无）。</summary>
 [RegisterCard(typeof(EnemyCardPool))]
+[CaptureRewardFor(MonsterCaptureRewardCatalog.Chomper)]
 public sealed class Clamp : LearnIntentCardModel
 {
     private const int learnIntentHitCount = 2;

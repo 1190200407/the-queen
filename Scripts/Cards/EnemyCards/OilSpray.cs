@@ -17,6 +17,7 @@ namespace ComicChess.TheQueen;
 
 /// <summary>喷油：召唤并学习进攻 + 虚弱意图；自带魂缚。</summary>
 [RegisterCard(typeof(EnemyCardPool))]
+[CaptureRewardFor(MonsterCaptureRewardCatalog.SludgeSpinner)]
 public sealed class OilSpray : LearnIntentCardModel
 {
     private const int energyCost = 1;

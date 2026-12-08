@@ -17,6 +17,7 @@ namespace ComicChess.TheQueen;
 
 /// <summary>背刺：召唤并为所有敌人施加后方攻击，同时生成 1 张换边。</summary>
 [RegisterCard(typeof(EnemyCardPool))]
+[CaptureRewardFor(MonsterCaptureRewardCatalog.Rocket)]
 public sealed class BackAttack : QueenCardModel
 {
     private const int energyCost = 3;

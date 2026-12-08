@@ -14,6 +14,7 @@ using STS2RitsuLib.Interop.AutoRegistration;
 namespace ComicChess.TheQueen;
 
 [RegisterCard(typeof(EnemyCardPool))]
+[CaptureRewardFor(MonsterCaptureRewardCatalog.BowlbugSilk)]
 public sealed class ToxicSpit : LearnIntentCardModel
 {
     private const decimal summon = 3m;

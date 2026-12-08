@@ -14,6 +14,8 @@ namespace ComicChess.TheQueen;
 
 /// <summary>连枷：召唤并学习 10×2 的多段进攻意图。</summary>
 [RegisterCard(typeof(EnemyCardPool))]
+[CaptureRewardFor(MonsterCaptureRewardCatalog.FlailKnight)]
+[CaptureRewardFor(MonsterCaptureRewardCatalog.MYSTERIOUS_KNIGHT)]
 public sealed class Flail : LearnIntentCardModel
 {
     private const decimal learnIntentDamagePerHit = 10m;

@@ -15,6 +15,7 @@ namespace ComicChess.TheQueen;
 
 /// <summary>灵魂虹吸：召唤并学习「全体敌人失去力量 你获得力量与敏捷」/summary>
 [RegisterCard(typeof(EnemyCardPool))]
+[CaptureRewardFor(MonsterCaptureRewardCatalog.LagavulinMatriarch)]
 public sealed class SoulSiphon : LearnIntentCardModel
 {
     private const int energyCost = 3;

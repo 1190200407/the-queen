@@ -29,3 +29,17 @@ local.props
 **/bin/Debug/
 **/bin/Release/
 bin/windows/~libspine_godot.windows.editor.x86_64.dll
+
+# 本地临时文件 / 构建产物（不提交）
+.tmp/
+TheQueen.pck
+*.old
+*.old.*
+_loc_*.txt
+spec_*.txt
+loc_dump_zhs.txt
+powers_zhs.txt
+**/__pycache__/
+Things/out/
+Things/bin/
+Things/obj/

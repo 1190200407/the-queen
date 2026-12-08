@@ -20,6 +20,7 @@ namespace ComicChess.TheQueen;
 
 /// <summary>你的旅程，到此为止：召唤后让聚合体沉睡 2 回合，随后获得力量。</summary>
 [RegisterCard(typeof(EnemyCardPool))]
+[CaptureRewardFor(MonsterCaptureRewardCatalog.BygoneEffigy)]
 public sealed class YourJoueneyEndsHere : QueenCardModel
 {
     private const int energyCost = 1;

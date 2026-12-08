@@ -17,6 +17,7 @@ namespace ComicChess.TheQueen;
 
 /// <summary>兽吼：学习晕眩意图，消耗�?/summary>
 [RegisterCard(typeof(EnemyCardPool))]
+[CaptureRewardFor(MonsterCaptureRewardCatalog.CeremonialBeast)]
 public sealed class BeastCry : LearnIntentCardModel
 {
     private const int energyCost = 3;

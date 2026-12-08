@@ -1,0 +1,4 @@
+{
+  "THE_QUEEN_CARD_QUEEN_THINGS_DAZZLE.title": "Dazzle",
+  "THE_QUEEN_CARD_QUEEN_THINGS_DAZZLE.description": "[gold]Summon[/gold] {Summon:diff()}.\nDraw {Cards:diff()} cards and [purple]Blind[/purple] them.\n[gold]Learned Intent[/gold]: deal {LearnIntentDamage:diff()} damage twice."
+}

@@ -17,6 +17,7 @@ namespace ComicChess.TheQueen;
 
 /// <summary>瘴气：降低目标本回合敏捷，你获得敏捷；消耗。</summary>
 [RegisterCard(typeof(EnemyCardPool))]
+[CaptureRewardFor(MonsterCaptureRewardCatalog.TheForgotten)]
 public sealed class Miasma : QueenCardModel
 {
     private const int energyCost = 1;

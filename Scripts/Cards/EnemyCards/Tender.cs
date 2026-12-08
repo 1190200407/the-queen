@@ -16,6 +16,7 @@ namespace ComicChess.TheQueen;
 
 /// <summary>柔嫩：力量、敏捷与原版 <see cref="TenderPower"/>；消耗。</summary>
 [RegisterCard(typeof(EnemyCardPool))]
+[CaptureRewardFor(MonsterCaptureRewardCatalog.HunterKiller)]
 public sealed class Tender : QueenCardModel
 {
     private const int energyCost = 1;

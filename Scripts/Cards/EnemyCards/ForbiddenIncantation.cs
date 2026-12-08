@@ -18,6 +18,7 @@ namespace ComicChess.TheQueen;
 
 /// <summary>禁忌诵咒：召唤并使聚合体获得更多仪式；消耗。</summary>
 [RegisterCard(typeof(EnemyCardPool))]
+[CaptureRewardFor(MonsterCaptureRewardCatalog.DevotedSculptor)]
 public sealed class ForbiddenIncantation : QueenCardModel
 {
     private const int energyCost = 3;

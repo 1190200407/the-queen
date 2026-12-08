@@ -18,6 +18,8 @@ namespace ComicChess.TheQueen;
 
 /// <summary>诵咒：召唤并使聚合体获得仪式；消耗。</summary>
 [RegisterCard(typeof(EnemyCardPool))]
+[CaptureRewardFor(MonsterCaptureRewardCatalog.CalcifiedCultist)]
+[CaptureRewardFor(MonsterCaptureRewardCatalog.DampCultist)]
 public sealed class Incantation : QueenCardModel
 {
     private const int energyCost = 2;

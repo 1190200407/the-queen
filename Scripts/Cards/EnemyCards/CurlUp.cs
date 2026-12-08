@@ -17,6 +17,7 @@ namespace ComicChess.TheQueen;
 
 /// <summary>蜷身：使聚合体获得蜷身，并学习「攻击 + 本回合失去力量」意图。</summary>
 [RegisterCard(typeof(EnemyCardPool))]
+[CaptureRewardFor(MonsterCaptureRewardCatalog.LouseProgenitor)]
 public sealed class CurlUp : LearnIntentCardModel
 {
     private const int energyCost = 2;

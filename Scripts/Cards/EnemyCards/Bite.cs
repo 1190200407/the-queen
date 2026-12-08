@@ -13,6 +13,7 @@ using STS2RitsuLib.Interop.AutoRegistration;
 namespace ComicChess.TheQueen;
 
 [RegisterCard(typeof(EnemyCardPool))]
+[CaptureRewardFor(MonsterCaptureRewardCatalog.BowlbugEgg)]
 public sealed class Bite : LearnIntentCardModel
 {
     private const decimal summon = 3m;

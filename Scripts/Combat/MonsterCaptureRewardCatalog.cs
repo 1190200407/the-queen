@@ -1,5 +1,7 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
+using System.Reflection;
 using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Creatures;
@@ -27,16 +29,6 @@ public static class MonsterCaptureRewardCatalog
     /// <summary>当前战斗遭遇的房间类型（普通 / 精英 / 首领等）。</summary>
     public static RoomType? GetEncounterRoomType(ICombatState? combatState) =>
         combatState?.Encounter?.RoomType;
-
-    private static readonly HashSet<string> CaptureBlacklist =
-        new(StringComparer.OrdinalIgnoreCase)
-        {
-            Queen,
-            BattleFriendV1,
-            BattleFriendV2,
-            BattleFriendV3,
-            FakeMerchantMonster,
-        };
 
     public const string Flyconid = "FLYCONID";
     public const string BruteRubyRaider = "BRUTE_RUBY_RAIDER";
@@ -133,104 +125,66 @@ public static class MonsterCaptureRewardCatalog
     public const string Aeonglass = "AEONGLASS";
     public const string MYSTERIOUS_KNIGHT = "MYSTERIOUS_KNIGHT";
 
-    private static readonly Dictionary<string, Func<Player, CardModel>> RewardCreators =
-        new(StringComparer.OrdinalIgnoreCase)
+    private const string LogPrefix = "[MonsterCaptureRewardCatalog]";
+
+    private static Dictionary<string, Type>? rewardCardTypesByMonster;
+
+    /// <summary>
+    /// 怪物 <see cref="AbstractId.Entry"/> → 奖励卡的类型。
+    /// 由各卡类上的 <see cref="CaptureRewardForAttribute"/> 扫描生成。这里只缓存「类型」，
+    /// canonical 模板每次调用时从 <see cref="ModelDb"/> 现取，避免跨局持有过期的模型实例。
+    /// </summary>
+    private static Dictionary<string, Type> RewardCardTypesByMonster =>
+        rewardCardTypesByMonster ??= BuildRewardCardTypesByMonster();
+
+    private static Dictionary<string, Type> BuildRewardCardTypesByMonster()
+    {
+        var map = new Dictionary<string, Type>(StringComparer.OrdinalIgnoreCase);
+
+        foreach (Assembly assembly in AppDomain.CurrentDomain.GetAssemblies())
         {
-            { Flyconid, static owner => owner.RunState!.CreateCard<FrailSpores>(owner) },
-            { BruteRubyRaider, static owner => owner.RunState!.CreateCard<Roar>(owner) },
-            { AssassinRubyRaider, static owner => owner.RunState!.CreateCard<Killshot>(owner) },
-            { AxeRubyRaider, static owner => owner.RunState!.CreateCard<Swing>(owner) },
-            { Axebot, static owner => owner.RunState!.CreateCard<Stock>(owner) },
-            { BowlbugRock, static owner => owner.RunState!.CreateCard<Headbutt>(owner) },
-            { BowlbugEgg, static owner => owner.RunState!.CreateCard<Bite>(owner) },
-            { BowlbugNectar, static owner => owner.RunState!.CreateCard<Buff>(owner) },
-            { BowlbugSilk, static owner => owner.RunState!.CreateCard<ToxicSpit>(owner) },
-            { TrackerRubyRaider, static owner => owner.RunState!.CreateCard<Hounds>(owner) },
-            { Byrdonis, static owner => owner.RunState!.CreateCard<Territorial>(owner) },
-            { BygoneEffigy, static owner => owner.RunState!.CreateCard<YourJoueneyEndsHere>(owner) },
-            { Mawler, static owner => owner.RunState!.CreateCard<RoarClaw>(owner) },
-            { FuzzyWurmCrawler, static owner => owner.RunState!.CreateCard<AcidGoop>(owner) },
-            { LeafSlimeS, static owner => owner.RunState!.CreateCard<Goop>(owner) },
-            { TwigSlimeS, static owner => owner.RunState!.CreateCard<Goop>(owner) },
-            { LeafSlimeM, static owner => owner.RunState!.CreateCard<StickyShot>(owner) },
-            { TwigSlimeM, static owner => owner.RunState!.CreateCard<StickyShot>(owner) },
-            { Inklet, static owner => owner.RunState!.CreateCard<Slippery>(owner) },
-            { SnappingJaxfruit, static owner => owner.RunState!.CreateCard<EnergyOrb>(owner) },
-            { CeremonialBeast, static owner => owner.RunState!.CreateCard<BeastCry>(owner) },
-            { Vantom, static owner => owner.RunState!.CreateCard<AllSlippery>(owner) },
-            { Seapunk, static owner => owner.RunState!.CreateCard<SpinningKick>(owner) },
-            { Fogmog, static owner => owner.RunState!.CreateCard<Illusion>(owner) },
-            { SludgeSpinner, static owner => owner.RunState!.CreateCard<OilSpray>(owner) },
-            { Nibbit, static owner => owner.RunState!.CreateCard<Butt>(owner) },
-            { CubexConstruct, static owner => owner.RunState!.CreateCard<DoubleBlast>(owner) },
-            { SlitheringStrangler, static owner => owner.RunState!.CreateCard<Constrict>(owner) },
-            { ShrinkerBeetle, static owner => owner.RunState!.CreateCard<Shrinker>(owner) },
-            { SewerClam, static owner => owner.RunState!.CreateCard<Plating>(owner) },
-            { TwoTailedRat, static owner => owner.RunState!.CreateCard<Screech>(owner) },
-            { Toadpole, static owner => owner.RunState!.CreateCard<Spiken>(owner) },
-            { CalcifiedCultist, static owner => owner.RunState!.CreateCard<Incantation>(owner) },
-            { DampCultist, static owner => owner.RunState!.CreateCard<Incantation>(owner) },
-            { FossilStalker, static owner => owner.RunState!.CreateCard<Suck>(owner) },
-            { HauntedShip, static owner => owner.RunState!.CreateCard<Haunt>(owner) },
-            { PunchConstruct, static owner => owner.RunState!.CreateCard<PunchOff>(owner) },
-            { SkulkingColony, static owner => owner.RunState!.CreateCard<HardenedShell>(owner) },
-            { Exoskeleton, static owner => owner.RunState!.CreateCard<HardToKill>(owner) },
-            { WaterfallGiant, static owner => owner.RunState!.CreateCard<SteamEruption>(owner) },
-            { SoulFysh, static owner => owner.RunState!.CreateCard<Beckon>(owner) },
-            { CorpseSlug, static owner => owner.RunState!.CreateCard<CorpseSlugHunger>(owner) },
-            { LagavulinMatriarch, static owner => owner.RunState!.CreateCard<SoulSiphon>(owner) },
-            { KinPriest, static owner => owner.RunState!.CreateCard<TheKins>(owner) },
-            { GremlinMerc, static owner => owner.RunState!.CreateCard<Gimme>(owner) },
-            { SneakyGremlin, static owner => owner.RunState!.CreateCard<GremlinStab>(owner) },
-            { FatGremlin, static owner => owner.RunState!.CreateCard<Flee>(owner) },
-            { Wriggler, static owner => owner.RunState!.CreateCard<Wriggle>(owner) },
-            { PhrogParasite, static owner => owner.RunState!.CreateCard<Lash>(owner) },
-            { PhantasmalGardener, static owner => owner.RunState!.CreateCard<Skittish>(owner) },
-            { CrossbowRubyRaider, static owner => owner.RunState!.CreateCard<ReloadFire>(owner) },
-            { VineShambler, static owner => owner.RunState!.CreateCard<GraspingVines>(owner) },
-            { LivingFog, static owner => owner.RunState!.CreateCard<AdvancedGas>(owner) },
-            { TerrorEel, static owner => owner.RunState!.CreateCard<Shriek>(owner) },
-            { Tunneler, static owner => owner.RunState!.CreateCard<Burrow>(owner) },
-            { Chomper, static owner => owner.RunState!.CreateCard<Clamp>(owner) },
-            { HunterKiller, static owner => owner.RunState!.CreateCard<Tender>(owner) },
-            { ThievingHopper, static owner => owner.RunState!.CreateCard<Swipe>(owner) },
-            { TheObscura, static owner => owner.RunState!.CreateCard<Illusion2>(owner) },
-            { SpinyToad, static owner => owner.RunState!.CreateCard<ProtrudingSpikes>(owner) },
-            { Myte, static owner => owner.RunState!.CreateCard<ToxicCard>(owner) },
-            { Ovicopter, static owner => owner.RunState!.CreateCard<LayEggs>(owner) },
-            { LouseProgenitor, static owner => owner.RunState!.CreateCard<CurlUp>(owner) },
-            { DecimillipedeSegment, static owner => owner.RunState!.CreateCard<Reattach>(owner) },
-            { DecimillipedeSegmentBack, static owner => owner.RunState!.CreateCard<Reattach>(owner) },
-            { DecimillipedeSegmentFront, static owner => owner.RunState!.CreateCard<Reattach>(owner) },
-            { DecimillipedeSegmentMiddle, static owner => owner.RunState!.CreateCard<Reattach>(owner) },
-            { DevotedSculptor, static owner => owner.RunState!.CreateCard<ForbiddenIncantation>(owner) },
-            { Entomancer, static owner => owner.RunState!.CreateCard<Beeeees>(owner) },
-            { InfestedPrism, static owner => owner.RunState!.CreateCard<VitalSpark>(owner) },
-            { Doormaker, static owner => owner.RunState!.CreateCard<CloseDoor>(owner) },
-            { TestSubject, static owner => owner.RunState!.CreateCard<TestSubject>(owner) },
-            { Crusher, static owner => owner.RunState!.CreateCard<CrabRage>(owner) },
-            { Rocket, static owner => owner.RunState!.CreateCard<BackAttack>(owner) },
-            { TheInsatiable, static owner => owner.RunState!.CreateCard<LiquifyGround>(owner) },
-            { Fabricator, static owner => owner.RunState!.CreateCard<Fabricate>(owner) },
-            { FlailKnight, static owner => owner.RunState!.CreateCard<Flail>(owner) },
-            { FrogKnight, static owner => owner.RunState!.CreateCard<BeetleCharge>(owner) },
-            { GlobeHead, static owner => owner.RunState!.CreateCard<Galvanic>(owner) },
-            { LivingShield, static owner => owner.RunState!.CreateCard<Rampart>(owner) },
-            { MagiKnight, static owner => owner.RunState!.CreateCard<Dampen>(owner) },
-            { MechaKnight, static owner => owner.RunState!.CreateCard<Flamethrower>(owner) },
-            { OwlMagistrate, static owner => owner.RunState!.CreateCard<Soar>(owner) },
-            { ScrollOfBiting, static owner => owner.RunState!.CreateCard<PaperCuts>(owner) },
-            { SlimedBerserker, static owner => owner.RunState!.CreateCard<VomitIcho>(owner) },
-            { SlumberingBeetle, static owner => owner.RunState!.CreateCard<RollOut>(owner) },
-            { SoulNexus, static owner => owner.RunState!.CreateCard<DrainLife>(owner) },
-            { SpectralKnight, static owner => owner.RunState!.CreateCard<Hex>(owner) },
-            { TheForgotten, static owner => owner.RunState!.CreateCard<Miasma>(owner) },
-            { TheLost, static owner => owner.RunState!.CreateCard<DebilitatingSmog>(owner) },
-            { TurretOperator, static owner => owner.RunState!.CreateCard<Unload>(owner) },
-            { KnowledgeDemon, static owner => owner.RunState!.CreateCard<CurseOfKnowledge>(owner) },
-            { Aeonglass, static owner => owner.RunState!.CreateCard<WitheringPresence>(owner) },
-            { MYSTERIOUS_KNIGHT, static owner => owner.RunState!.CreateCard<Flail>(owner) },
-        };
+            if (assembly.GetName().Name is not { } assemblyName ||
+                !assemblyName.StartsWith("TheQueen", StringComparison.Ordinal))
+            {
+                continue;
+            }
+
+            foreach (Type type in GetLoadableTypes(assembly))
+            {
+                if (!typeof(CardModel).IsAssignableFrom(type) || type.IsAbstract)
+                {
+                    continue;
+                }
+
+                foreach (CaptureRewardForAttribute attribute in type
+                             .GetCustomAttributes<CaptureRewardForAttribute>(inherit: false))
+                {
+                    if (map.TryAdd(attribute.MonsterEntryId, type))
+                    {
+                        continue;
+                    }
+
+                    Entry.Logger.Warn(
+                        $"{LogPrefix} monster {attribute.MonsterEntryId} is declared by both " +
+                        $"{map[attribute.MonsterEntryId].Name} and {type.Name}; keeping the first.");
+                }
+            }
+        }
+
+        return map;
+    }
+
+    private static IEnumerable<Type> GetLoadableTypes(Assembly assembly)
+    {
+        try
+        {
+            return assembly.GetTypes();
+        }
+        catch (ReflectionTypeLoadException exception)
+        {
+            return exception.Types.OfType<Type>();
+        }
+    }
 
     /// <summary>为捕获预览或斩杀捕获创建奖励牌；每名玩家对每个 <see cref="Creature"/> 实例仅一次。无配置时返回 <c>null</c>。</summary>
     public static CardModel? TryCreateCaptureRewardCard(Player owner, Creature enemy)
@@ -277,9 +231,10 @@ public static class MonsterCaptureRewardCatalog
             return null;
         }
 
-        if (RewardCreators.TryGetValue(monsterId, out Func<Player, CardModel>? create))
+        if (RewardCardTypesByMonster.TryGetValue(monsterId, out Type? cardType) &&
+            ModelDb.GetByIdOrNull<CardModel>(ModelDb.GetId(cardType)) is { } canonicalCard)
         {
-            return create(owner);
+            return owner.RunState.CreateCard(canonicalCard, owner);
         }
 
         if (!allowUnknownSoulFallback || !IsEligibleForUnknownSoulFallback(enemy))
@@ -290,11 +245,27 @@ public static class MonsterCaptureRewardCatalog
         return CreateUnknownSoulReward(owner, GetEncounterRoomType(owner.Creature.CombatState));
     }
 
+    /// <summary>
+    /// 该怪物是否刻意不给捕获奖励卡。
+    ///
+    /// 判定依据仍然收在这一个函数里，只是内部改成「看卡侧的 attribute 声明」：
+    /// 怪物映射到的卡类型是 <see cref="BlackListCard"/> 就算作黑名单。
+    /// 以后要增减黑名单怪，只改 <see cref="BlackListCard"/> 上的 <c>[CaptureRewardFor(…)]</c> 即可。
+    /// </summary>
     private static bool IsCaptureBlacklisted(string monsterId) =>
-        CaptureBlacklist.Contains(monsterId);
+        RewardCardTypesByMonster.TryGetValue(monsterId, out Type? cardType) &&
+        cardType == typeof(BlackListCard);
 
-    internal static bool CanReceiveUnknownSoulFallback(Creature enemy) =>
-        IsEligibleForUnknownSoulFallback(enemy);
+    internal static bool CanReceiveUnknownSoulFallback(Creature enemy)
+    {
+        if (!IsEligibleForUnknownSoulFallback(enemy))
+        {
+            return false;
+        }
+
+        // 挂到 BlackListCard 上的怪物刻意不给奖励，后续也不会补占位牌。
+        return enemy.Monster?.Id.Entry is not { } monsterId || !IsCaptureBlacklisted(monsterId);
+    }
 
     /// <summary>爪牙（二级敌人 / 友方仆从怪）与无战斗上下文时不发占位牌。</summary>
     private static bool IsEligibleForUnknownSoulFallback(Creature? enemy)

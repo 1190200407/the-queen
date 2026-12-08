@@ -1,0 +1,4 @@
+{
+  "THE_QUEEN_CARD_QUEEN_THINGS_ROE_BURST.title": "鱼子爆发",
+  "THE_QUEEN_CARD_QUEEN_THINGS_ROE_BURST.description": "将{IntangibleCardCount:diff()}张[gold]虚化[/gold]加入你的手牌。\n[aqua]获得{SoulLampOnPlay:diff()}点魂灯。[/aqua]"
+}

@@ -17,6 +17,7 @@ namespace ComicChess.TheQueen;
 
 /// <summary>滑溜：使聚合体获得 1 层原版滑溜。</summary>
 [RegisterCard(typeof(EnemyCardPool))]
+[CaptureRewardFor(MonsterCaptureRewardCatalog.Inklet)]
 public sealed class Slippery : QueenCardModel
 {
     private const int energyCost = 2;

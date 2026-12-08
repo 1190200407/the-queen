@@ -16,6 +16,7 @@ namespace ComicChess.TheQueen;
 
 /// <summary>蒸汽喷发：召唤并使聚合体获得蒸汽喷发（行动时叠加，沉睡时爆发）。</summary>
 [RegisterCard(typeof(EnemyCardPool))]
+[CaptureRewardFor(MonsterCaptureRewardCatalog.WaterfallGiant)]
 public sealed class SteamEruption : QueenCardModel
 {
     // 怪物牌不可升级：3 固定；召唤 10(14) 落地为 14。

@@ -16,6 +16,10 @@ namespace ComicChess.TheQueen;
 
 /// <summary>接续：召唤并使聚合体获得接续。</summary>
 [RegisterCard(typeof(EnemyCardPool))]
+[CaptureRewardFor(MonsterCaptureRewardCatalog.DecimillipedeSegment)]
+[CaptureRewardFor(MonsterCaptureRewardCatalog.DecimillipedeSegmentBack)]
+[CaptureRewardFor(MonsterCaptureRewardCatalog.DecimillipedeSegmentFront)]
+[CaptureRewardFor(MonsterCaptureRewardCatalog.DecimillipedeSegmentMiddle)]
 public sealed class Reattach : QueenCardModel
 {
     private const int energyCost = 2;

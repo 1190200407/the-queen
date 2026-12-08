@@ -14,6 +14,7 @@ namespace ComicChess.TheQueen;
 
 /// <summary>施加抑制：回合开始时，降级 1 张牌，升级所有其他手牌。</summary>
 [RegisterCard(typeof(EnemyCardPool))]
+[CaptureRewardFor(MonsterCaptureRewardCatalog.MagiKnight)]
 public sealed class Dampen : QueenCardModel
 {
     private const int energyCost = 1;

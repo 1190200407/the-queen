@@ -15,6 +15,7 @@ namespace ComicChess.TheQueen;
 
 /// <summary>知识的诅咒：召唤并获得 1 层 <see cref="KnowledgeDemonPower"/>（可叠加，每层战斗开局多选 1 次诅咒牌）。</summary>
 [RegisterCard(typeof(EnemyCardPool))]
+[CaptureRewardFor(MonsterCaptureRewardCatalog.KnowledgeDemon)]
 public sealed class CurseOfKnowledge : QueenCardModel
 {
     private const int energyCost = 3;

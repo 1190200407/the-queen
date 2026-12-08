@@ -18,6 +18,7 @@ namespace ComicChess.TheQueen;
 
 /// <summary>饥饿（噬尸蛞蝓）：召唤、使聚合体获得饥饿，并学习进攻意图。</summary>
 [RegisterCard(typeof(EnemyCardPool))]
+[CaptureRewardFor(MonsterCaptureRewardCatalog.CorpseSlug)]
 public sealed class CorpseSlugHunger : LearnIntentCardModel
 {
     private const int energyCost = 2;

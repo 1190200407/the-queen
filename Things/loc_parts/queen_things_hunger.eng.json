@@ -1,0 +1,4 @@
+{
+  "THE_QUEEN_CARD_QUEEN_THINGS_HUNGER.title": "Hunger",
+  "THE_QUEEN_CARD_QUEEN_THINGS_HUNGER.description": "[gold]Summon[/gold] {Summon:diff()}. The [gold]Amalgam[/gold] gains {RavenousStacks:diff()} [gold]Ravenous[/gold].\n[gold]Learn Intent[/gold]: Deal {LearnIntentDamage:diff()} damage."
+}

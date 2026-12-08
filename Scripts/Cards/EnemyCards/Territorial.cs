@@ -16,6 +16,7 @@ namespace ComicChess.TheQueen;
 
 /// <summary>领地意识：召唤并给予女王「领地意识」能力。</summary>
 [RegisterCard(typeof(EnemyCardPool))]
+[CaptureRewardFor(MonsterCaptureRewardCatalog.Byrdonis)]
 public sealed class Territorial : QueenCardModel
 {
     private const int energyCost = 1;

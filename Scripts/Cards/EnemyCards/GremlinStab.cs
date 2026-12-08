@@ -19,6 +19,7 @@ namespace ComicChess.TheQueen;
 
 /// <summary>刺击：召唤聚合体、造成伤害，并偷取金币（进入 <see cref="AmalgamHeistPower"/> 资金池）。</summary>
 [RegisterCard(typeof(EnemyCardPool))]
+[CaptureRewardFor(MonsterCaptureRewardCatalog.SneakyGremlin)]
 public sealed class GremlinStab : QueenCardModel
 {
     private const int energyCost = 1;

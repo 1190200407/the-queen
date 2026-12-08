@@ -15,6 +15,7 @@ namespace ComicChess.TheQueen;
 
 /// <summary>长刺：召唤并学习「获得荆棘」意图。</summary>
 [RegisterCard(typeof(EnemyCardPool))]
+[CaptureRewardFor(MonsterCaptureRewardCatalog.Toadpole)]
 public sealed class Spiken : LearnIntentCardModel
 {
     private const int energyCost = 1;

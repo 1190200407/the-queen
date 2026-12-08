@@ -15,6 +15,7 @@ namespace ComicChess.TheQueen;
 
 /// <summary>甩动：召唤后学习多段攻击意图（4伤害×4）。可被感染反复附魔叠层。</summary>
 [RegisterCard(typeof(EnemyCardPool))]
+[CaptureRewardFor(MonsterCaptureRewardCatalog.PhrogParasite)]
 public sealed class Lash : LearnIntentCardModel
 {
     private const decimal summon = 4m;

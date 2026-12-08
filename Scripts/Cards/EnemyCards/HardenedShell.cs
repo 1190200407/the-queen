@@ -17,6 +17,7 @@ namespace ComicChess.TheQueen;
 
 /// <summary>硬化外壳：使聚合体获得若干层原版硬化外壳。</summary>
 [RegisterCard(typeof(EnemyCardPool))]
+[CaptureRewardFor(MonsterCaptureRewardCatalog.SkulkingColony)]
 public sealed class HardenedShell : QueenCardModel
 {
     // 怪物牌不可升级：2(1) 直接落地为 1。

@@ -15,6 +15,7 @@ namespace ComicChess.TheQueen;
 
 /// <summary>突出尖刺：召唤并学习获得荆棘。</summary>
 [RegisterCard(typeof(EnemyCardPool))]
+[CaptureRewardFor(MonsterCaptureRewardCatalog.SpinyToad)]
 public sealed class ProtrudingSpikes : LearnIntentCardModel
 {
     private const int energyCost = 2;

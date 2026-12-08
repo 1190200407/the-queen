@@ -15,6 +15,7 @@ namespace ComicChess.TheQueen;
 
 /// <summary>闹鬼：召唤并学习「虚弱 + 易伤 + 本回合失去力量」的复合意图。</summary>
 [RegisterCard(typeof(EnemyCardPool))]
+[CaptureRewardFor(MonsterCaptureRewardCatalog.HauntedShip)]
 public sealed class Haunt : LearnIntentCardModel
 {
     private const int energyCost = 2;

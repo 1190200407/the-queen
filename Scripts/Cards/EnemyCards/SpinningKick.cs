@@ -14,6 +14,7 @@ namespace ComicChess.TheQueen;
 
 /// <summary>回旋踢：召唤并学习 2x4 的多段进攻意图；消耗。</summary>
 [RegisterCard(typeof(EnemyCardPool))]
+[CaptureRewardFor(MonsterCaptureRewardCatalog.Seapunk)]
 public sealed class SpinningKick : LearnIntentCardModel
 {
     private const decimal learnIntentDamagePerHit = 2m;

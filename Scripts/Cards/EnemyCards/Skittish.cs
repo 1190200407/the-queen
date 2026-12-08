@@ -16,6 +16,7 @@ namespace ComicChess.TheQueen;
 
 /// <summary>胆小：召唤并使聚合体获得若干层胆小（<c>AmalgamSkittishPower</c>，每回合首次受击）。</summary>
 [RegisterCard(typeof(EnemyCardPool))]
+[CaptureRewardFor(MonsterCaptureRewardCatalog.PhantasmalGardener)]
 public sealed class Skittish : QueenCardModel
 {
     // 怪物牌不可升级：召唤5(7) 落地为 7；胆小6(8) 落地为 8。

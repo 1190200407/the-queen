@@ -20,6 +20,7 @@ namespace ComicChess.TheQueen;
 
 /// <summary>偷窃：聚合体造成伤害、顺走目标对应怪物卡（<see cref="AmalgamSwipePower"/>），并启动/刷新逃跑倒计时（<see cref="AmalgamEscapePower"/>）。</summary>
 [RegisterCard(typeof(EnemyCardPool))]
+[CaptureRewardFor(MonsterCaptureRewardCatalog.ThievingHopper)]
 public sealed class Swipe : QueenCardModel, ICanMonsterCapture
 {
     private const int energyCost = 2;

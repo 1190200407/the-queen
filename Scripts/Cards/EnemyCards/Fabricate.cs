@@ -14,6 +14,7 @@ namespace ComicChess.TheQueen;
 
 /// <summary>制造：学习意图：生成 1 张防御型衍生牌和 1 张输出型衍生牌。</summary>
 [RegisterCard(typeof(EnemyCardPool))]
+[CaptureRewardFor(MonsterCaptureRewardCatalog.Fabricator)]
 public sealed class Fabricate : LearnIntentCardModel
 {
     private const int energyCost = 1;

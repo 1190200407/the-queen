@@ -15,6 +15,7 @@ namespace ComicChess.TheQueen;
 
 /// <summary>刺耳尖啸：召唤并学习「目标本回合失去力量 + 生成一张刺耳尖啸」�?/summary>
 [RegisterCard(typeof(EnemyCardPool))]
+[CaptureRewardFor(MonsterCaptureRewardCatalog.TwoTailedRat)]
 public sealed class Screech : LearnIntentCardModel
 {
     private const int energyCost = 1;

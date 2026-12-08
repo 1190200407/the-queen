@@ -18,6 +18,7 @@ namespace ComicChess.TheQueen;
 
 /// <summary>酸液：召唤；聚合体获得力量；并学习进攻意图。</summary>
 [RegisterCard(typeof(EnemyCardPool))]
+[CaptureRewardFor(MonsterCaptureRewardCatalog.FuzzyWurmCrawler)]
 public sealed class AcidGoop : LearnIntentCardModel
 {
     private const decimal learnIntentDamage = 4m;

@@ -18,6 +18,7 @@ namespace ComicChess.TheQueen;
 
 /// <summary>缩小射线：召唤；聚合体使所有敌人缩小；消耗。</summary>
 [RegisterCard(typeof(EnemyCardPool))]
+[CaptureRewardFor(MonsterCaptureRewardCatalog.ShrinkerBeetle)]
 public sealed class Shrinker : QueenCardModel
 {
     private const int energyCost = 2;

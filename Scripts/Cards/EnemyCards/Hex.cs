@@ -16,6 +16,7 @@ namespace ComicChess.TheQueen;
 
 /// <summary>恶咒：获得厄咒之力。</summary>
 [RegisterCard(typeof(EnemyCardPool))]
+[CaptureRewardFor(MonsterCaptureRewardCatalog.SpectralKnight)]
 public sealed class Hex : QueenCardModel
 {
     private const int energyCost = 1;

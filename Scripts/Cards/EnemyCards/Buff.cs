@@ -12,6 +12,7 @@ using STS2RitsuLib.Interop.AutoRegistration;
 namespace ComicChess.TheQueen;
 
 [RegisterCard(typeof(EnemyCardPool))]
+[CaptureRewardFor(MonsterCaptureRewardCatalog.BowlbugNectar)]
 public sealed class Buff : LearnIntentCardModel
 {
     private const decimal summon = 3m;

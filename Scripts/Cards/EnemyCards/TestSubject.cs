@@ -16,6 +16,7 @@ namespace ComicChess.TheQueen;
 
 /// <summary>实验体：召唤并使聚合体获得「实验体之力」。</summary>
 [RegisterCard(typeof(EnemyCardPool))]
+[CaptureRewardFor(MonsterCaptureRewardCatalog.TestSubject)]
 public sealed class TestSubject : QueenCardModel
 {
     private const int energyCost = 3;

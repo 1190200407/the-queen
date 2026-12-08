@@ -15,6 +15,7 @@ namespace ComicChess.TheQueen;
 
 /// <summary>呼唤：召唤并获得呼唤之力（每回合塞入原版呼唤；回合末无呼唤则你获得无实体）。</summary>
 [RegisterCard(typeof(EnemyCardPool))]
+[CaptureRewardFor(MonsterCaptureRewardCatalog.SoulFysh)]
 public sealed class Beckon : QueenCardModel
 {
     private const int energyCost = 3;

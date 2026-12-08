@@ -16,6 +16,7 @@ namespace ComicChess.TheQueen;
 
 /// <summary>覆甲：召唤并使玩家获得原版覆甲。</summary>
 [RegisterCard(typeof(EnemyCardPool))]
+[CaptureRewardFor(MonsterCaptureRewardCatalog.SewerClam)]
 public sealed class Plating : QueenCardModel
 {
     private const int energyCost = 2;

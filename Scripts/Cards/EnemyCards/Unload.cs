@@ -14,6 +14,7 @@ namespace ComicChess.TheQueen;
 
 /// <summary>倾泻：召唤并学习 3x5 的多段进攻意图。</summary>
 [RegisterCard(typeof(EnemyCardPool))]
+[CaptureRewardFor(MonsterCaptureRewardCatalog.TurretOperator)]
 public sealed class Unload : LearnIntentCardModel
 {
     private const decimal learnIntentDamagePerHit = 3m;

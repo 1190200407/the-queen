@@ -16,6 +16,7 @@ namespace ComicChess.TheQueen;
 
 /// <summary>盾墙：召唤并使聚合体获得盾墙；消耗。</summary>
 [RegisterCard(typeof(EnemyCardPool))]
+[CaptureRewardFor(MonsterCaptureRewardCatalog.LivingShield)]
 public sealed class Rampart : QueenCardModel
 {
     private const int energyCost = 2;

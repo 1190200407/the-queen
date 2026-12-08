@@ -14,6 +14,7 @@ namespace ComicChess.TheQueen;
 
 /// <summary>幻象：召唤并学习意图，在手牌中加入干扰。</summary>
 [RegisterCard(typeof(EnemyCardPool))]
+[CaptureRewardFor(MonsterCaptureRewardCatalog.Fogmog)]
 public sealed class Illusion : LearnIntentCardModel
 {
     private const int energyCost = 1;

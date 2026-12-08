@@ -13,6 +13,8 @@ namespace ComicChess.TheQueen;
 
 /// <summary>粘液：召唤并学习意图为抽牌并附魔（黏液）。</summary>
 [RegisterCard(typeof(EnemyCardPool))]
+[CaptureRewardFor(MonsterCaptureRewardCatalog.LeafSlimeS)]
+[CaptureRewardFor(MonsterCaptureRewardCatalog.TwigSlimeS)]
 public sealed class Goop : LearnIntentCardModel
 {
     private const decimal learnIntentDraw = 1m;

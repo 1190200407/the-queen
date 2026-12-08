@@ -18,6 +18,7 @@ namespace ComicChess.TheQueen;
 
 /// <summary>流电：获得流电。所有能力牌获得重放；消耗。</summary>
 [RegisterCard(typeof(EnemyCardPool))]
+[CaptureRewardFor(MonsterCaptureRewardCatalog.GlobeHead)]
 public sealed class Galvanic : QueenCardModel
 {
     private const int energyCost = 1;

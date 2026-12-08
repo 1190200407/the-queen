@@ -16,6 +16,7 @@ namespace ComicChess.TheQueen;
 
 /// <summary>关门：召唤并使聚合体获得门扉外壳。</summary>
 [RegisterCard(typeof(EnemyCardPool))]
+[CaptureRewardFor(MonsterCaptureRewardCatalog.Doormaker)]
 public sealed class CloseDoor : QueenCardModel
 {
     private const int energyCost = 3;

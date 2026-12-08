@@ -17,6 +17,7 @@ namespace ComicChess.TheQueen;
 
 /// <summary>难以杀灭：聚合体获得 9 层难以杀灭，持续 1 回合；消耗。</summary>
 [RegisterCard(typeof(EnemyCardPool))]
+[CaptureRewardFor(MonsterCaptureRewardCatalog.Exoskeleton)]
 public sealed class HardToKill : QueenCardModel
 {
     private const int energyCost = 2;

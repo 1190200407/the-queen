@@ -1,0 +1,54 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    琐事联动子工程：只放「琐事(Things)」相关内容，编译成独立的 TheQueen.Things.dll。
+    不修改女王本体源码，只引用其已构建的 TheQueen.dll 与游戏程序集。
+  -->
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <ImplicitUsings>true</ImplicitUsings>
+    <LangVersion>12.0</LangVersion>
+    <Nullable>enable</Nullable>
+
+    <AssemblyName>TheQueen.Things</AssemblyName>
+    <RootNamespace>TheQueen.Things</RootNamespace>
+
+    <!-- 与本体一致：AnyCPU，跨平台单 DLL -->
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <Prefer32Bit>false</Prefer32Bit>
+
+    <!-- 0.114 起 sts2.dll 挪到了 data_* 子目录 -->
+    <Sts2Dir Condition="'$(Sts2Dir)' == ''">D:\SteamLibrary\steamapps\common\Slay the Spire 2</Sts2Dir>
+    <Sts2DataDir>$(Sts2Dir)\data_sts2_windows_x86_64</Sts2DataDir>
+
+    <!-- 女王本体已构建的 DLL（先构建本体再构建本工程） -->
+    <_QueenDll>$(MSBuildThisFileDirectory)..\.godot\mono\temp\bin\Release\TheQueen.dll</_QueenDll>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Reference Include="sts2">
+      <HintPath>$(Sts2DataDir)/sts2.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+
+    <Reference Include="0Harmony">
+      <HintPath>$(Sts2DataDir)/0Harmony.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+
+    <Reference Include="TheQueen">
+      <HintPath>$(_QueenDll)</HintPath>
+      <Private>false</Private>
+    </Reference>
+
+    <PackageReference Include="STS2.RitsuLib" Version="0.6.16" />
+  </ItemGroup>
+
+  <Target Name="ValidateThingsReferences" BeforeTargets="CoreCompile">
+    <Error Condition="!Exists('$(Sts2DataDir)/sts2.dll')"
+           Text="找不到 sts2.dll：$(Sts2DataDir)/sts2.dll。请先安装游戏或修改本 csproj 里的 Sts2Dir。" />
+    <Error Condition="!Exists('$(_QueenDll)')"
+           Text="找不到女王本体 DLL：$(_QueenDll)。请先在 the-queen 下执行 dotnet build TheQueen.csproj -c Release。" />
+  </Target>
+
+</Project>

@@ -17,6 +17,7 @@ namespace ComicChess.TheQueen;
 
 /// <summary>非常滑溜：使聚合体获得多层原版滑溜。</summary>
 [RegisterCard(typeof(EnemyCardPool))]
+[CaptureRewardFor(MonsterCaptureRewardCatalog.Vantom)]
 public sealed class AllSlippery : QueenCardModel
 {
     private const int energyCost = 3;

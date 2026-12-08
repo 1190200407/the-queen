@@ -14,6 +14,7 @@ namespace ComicChess.TheQueen;
 
 /// <summary>剧毒：召唤并学习抽牌附魔（毒素）。</summary>
 [RegisterCard(typeof(EnemyCardPool))]
+[CaptureRewardFor(MonsterCaptureRewardCatalog.Myte)]
 public sealed class ToxicCard : LearnIntentCardModel
 {
     private const decimal learnIntentDraw = 1m;

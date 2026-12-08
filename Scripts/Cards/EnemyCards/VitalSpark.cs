@@ -20,6 +20,7 @@ namespace ComicChess.TheQueen;
 
 /// <summary>活力火花：聚合体获得活力火花，你获得传染。</summary>
 [RegisterCard(typeof(EnemyCardPool))]
+[CaptureRewardFor(MonsterCaptureRewardCatalog.InfestedPrism)]
 public sealed class VitalSpark : QueenCardModel
 {
     private const int energyCost = 1;

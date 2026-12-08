@@ -14,6 +14,7 @@ namespace ComicChess.TheQueen;
 
 /// <summary>先进毒气：获得烟雾弥漫；回合结束时被烟雾侵蚀的牌变为爆炸。消耗。</summary>
 [RegisterCard(typeof(EnemyCardPool))]
+[CaptureRewardFor(MonsterCaptureRewardCatalog.LivingFog)]
 public sealed class AdvancedGas : QueenCardModel
 {
     private const int energyCost = 1;

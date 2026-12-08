@@ -16,6 +16,7 @@ namespace ComicChess.TheQueen;
 
 /// <summary>甲虫冲锋：仅当聚合体生命值不高于 50% 时可打出；聚合体造成重击；消耗。</summary>
 [RegisterCard(typeof(EnemyCardPool))]
+[CaptureRewardFor(MonsterCaptureRewardCatalog.FrogKnight)]
 public sealed class BeetleCharge : QueenCardModel
 {
     private const int energyCost = 2;

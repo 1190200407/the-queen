@@ -20,6 +20,7 @@ namespace ComicChess.TheQueen;
 
 /// <summary>液化地面：获得沙坑、召唤，并学习意图生成狂乱牵引。</summary>
 [RegisterCard(typeof(EnemyCardPool))]
+[CaptureRewardFor(MonsterCaptureRewardCatalog.TheInsatiable)]
 public sealed class LiquifyGround : LearnIntentCardModel
 {
     private const string FranticTugIntentMoveId = "AMALGAM_SPECIAL_LIQUIFY_GROUND_FRANTIC_TUG";

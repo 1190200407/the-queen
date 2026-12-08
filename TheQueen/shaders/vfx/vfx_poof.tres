@@ -1,4 +1,4 @@
-[gd_resource type="ShaderMaterial" load_steps=6 format=3 uid="uid://ddbvxm3hp78f1"]
+[gd_resource type="ShaderMaterial" load_steps=6 format=3 uid="uid://wbmix3jor8ye"]
 
 [ext_resource type="Shader" uid="uid://8c6b2rpfph51" path="res://shaders/vfx/common/vfx_poof_shader.gdshader" id="1_7dqwa"]
 

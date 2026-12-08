@@ -1,0 +1,4 @@
+{
+  "THE_QUEEN_CARD_QUEEN_THINGS_RAGGED_FLURRY.title": "Ragged Flurry",
+  "THE_QUEEN_CARD_QUEEN_THINGS_RAGGED_FLURRY.description": "[gold]Summon[/gold] {Summon:diff()}.\nGain {SilkThread:diff()} [purple]Silk Thread[/purple].\n[gold]Learned Intent[/gold]: deal {LearnIntentDamage:diff()} damage twice."
+}

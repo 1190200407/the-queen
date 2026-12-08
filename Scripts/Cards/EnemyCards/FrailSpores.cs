@@ -15,6 +15,7 @@ namespace ComicChess.TheQueen;
 
 /// <summary>易伤孢子：召唤；学习意图为通用 <see cref="AmalgamApplyVulnerableIntentAction"/>（施加易伤）。</summary>
 [RegisterCard(typeof(EnemyCardPool))]
+[CaptureRewardFor(MonsterCaptureRewardCatalog.Flyconid)]
 public sealed class FrailSpores : LearnIntentCardModel
 {
     private const decimal learnIntentVulnerable = 3m;

@@ -16,6 +16,7 @@ namespace ComicChess.TheQueen;
 
 /// <summary>逃跑：聚合体脱离战斗，并结算偷到的奖励。（不登记为原版 CreatureEscaped）</summary>
 [RegisterCard(typeof(EnemyCardPool))]
+[CaptureRewardFor(MonsterCaptureRewardCatalog.FatGremlin)]
 public sealed class Flee : QueenCardModel
 {
     private const int energyCost = 0;

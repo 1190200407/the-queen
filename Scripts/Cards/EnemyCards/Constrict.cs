@@ -14,6 +14,7 @@ namespace ComicChess.TheQueen;
 
 /// <summary>绞杀：召唤并学习紧缠意图（原版 <see cref="ConstrictPower"/>）。</summary>
 [RegisterCard(typeof(EnemyCardPool))]
+[CaptureRewardFor(MonsterCaptureRewardCatalog.SlitheringStrangler)]
 public sealed class Constrict : LearnIntentCardModel
 {
     private const int energyCost = 1;

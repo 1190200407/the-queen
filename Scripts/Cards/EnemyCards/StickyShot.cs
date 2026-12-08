@@ -13,6 +13,8 @@ namespace ComicChess.TheQueen;
 
 /// <summary>粘性射击：召唤并学习意图为抽牌并附魔（黏液）。</summary>
 [RegisterCard(typeof(EnemyCardPool))]
+[CaptureRewardFor(MonsterCaptureRewardCatalog.LeafSlimeM)]
+[CaptureRewardFor(MonsterCaptureRewardCatalog.TwigSlimeM)]
 public sealed class StickyShot : LearnIntentCardModel
 {
     private const decimal learnIntentDraw = 2m;

@@ -16,6 +16,7 @@ namespace ComicChess.TheQueen;
 
 /// <summary>给我！：召唤并使聚合体获得偷窃。</summary>
 [RegisterCard(typeof(EnemyCardPool))]
+[CaptureRewardFor(MonsterCaptureRewardCatalog.GremlinMerc)]
 public sealed class Gimme : QueenCardModel
 {
     // 怪物牌不可升级：召唤3(5) 直接落地为 5。

@@ -19,6 +19,7 @@ namespace ComicChess.TheQueen;
 
 /// <summary>库存：聚合体造成伤害；若手牌中没有其他库存，则从抽牌堆随机将 1 张库存置入手牌。</summary>
 [RegisterCard(typeof(EnemyCardPool))]
+[CaptureRewardFor(MonsterCaptureRewardCatalog.Axebot)]
 public sealed class Stock : QueenCardModel
 {
     private const int energyCost = 0;

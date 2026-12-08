@@ -16,6 +16,7 @@ using STS2RitsuLib.Interop.AutoRegistration;
 namespace ComicChess.TheQueen;
 
 [RegisterCard(typeof(EnemyCardPool))]
+[CaptureRewardFor(MonsterCaptureRewardCatalog.Entomancer)]
 public sealed class Beeeees : LearnIntentCardModel
 {
     private const decimal summon = 7m;

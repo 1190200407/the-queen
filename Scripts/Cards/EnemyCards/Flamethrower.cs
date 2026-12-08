@@ -16,6 +16,7 @@ namespace ComicChess.TheQueen;
 
 /// <summary>火焰喷射器：召唤并学习「抽牌附魔（灼烧�? 下回合伤害」意图；消耗�?/summary>
 [RegisterCard(typeof(EnemyCardPool))]
+[CaptureRewardFor(MonsterCaptureRewardCatalog.MechaKnight)]
 public sealed class Flamethrower : LearnIntentCardModel
 {
     private const int energyCost = 3;

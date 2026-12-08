@@ -14,6 +14,7 @@ namespace ComicChess.TheQueen;
 
 /// <summary>挥击：召唤并学习「进攻 + 格挡」双意图。</summary>
 [RegisterCard(typeof(EnemyCardPool))]
+[CaptureRewardFor(MonsterCaptureRewardCatalog.AxeRubyRaider)]
 public sealed class Swing : LearnIntentCardModel
 {
     private const decimal learnIntentDamage = 7m;

@@ -16,6 +16,7 @@ namespace ComicChess.TheQueen;
 
 /// <summary>重拳出击：召唤并学习「格挡」与「2连击 + 虚弱」意图。</summary>
 [RegisterCard(typeof(EnemyCardPool))]
+[CaptureRewardFor(MonsterCaptureRewardCatalog.PunchConstruct)]
 public sealed class PunchOff : LearnIntentCardModel
 {
     private const int energyCost = 3;

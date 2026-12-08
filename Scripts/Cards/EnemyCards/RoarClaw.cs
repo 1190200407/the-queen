@@ -19,6 +19,7 @@ namespace ComicChess.TheQueen;
 
 /// <summary>咆哮爪击：召唤；聚合体先施加易伤，再学习 2 连击进攻意图。</summary>
 [RegisterCard(typeof(EnemyCardPool))]
+[CaptureRewardFor(MonsterCaptureRewardCatalog.Mawler)]
 public sealed class RoarClaw : LearnIntentCardModel
 {
     private const int energyCost = 2;

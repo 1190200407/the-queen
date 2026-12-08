@@ -16,6 +16,7 @@ namespace ComicChess.TheQueen;
 
 /// <summary>钻地：聚合体获得埋地；你获得格挡；消耗。</summary>
 [RegisterCard(typeof(EnemyCardPool))]
+[CaptureRewardFor(MonsterCaptureRewardCatalog.Tunneler)]
 public sealed class Burrow : QueenCardModel
 {
     private const int energyCost = 2;
